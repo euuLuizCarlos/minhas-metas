@@ -1,5 +1,5 @@
 // Rede primeiro; sem internet, usa a última cópia.
-const CACHE = 'metas-v9';
+const CACHE = 'metas-v10';
 const ARQUIVOS = ['./', 'index.html', 'style.css', 'app.js', 'dados.js', 'ui.js', 'painel.js', 'perfil.js', 'temas.js', 'nuvem.js', 'calculos.js', 'financas.js', 'acesso.js', 'script-gmail.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARQUIVOS))));
 self.addEventListener('fetch', (e) => {

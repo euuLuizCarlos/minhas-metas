@@ -24,7 +24,7 @@ function extrair(assunto, texto) {
 }
 
 function lerNubank() {
-  const busca = 'from:' + REMETENTE + ' newer_than:30d';
+  const busca = 'from:' + REMETENTE + ' newer_than:90d';
   const itens = [];
   for (let inicio = 0; ; inicio += 100) {
     const conversas = GmailApp.search(busca, inicio, 100);
