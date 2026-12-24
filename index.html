@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Minhas Metas</title>
+<meta name="claude:search" content="Aplicativo de metas pessoais em visual cyberpunk verde neon e preto. Permite criar, concluir, editar e excluir metas de curto, médio e longo prazo, com barra de progresso para metas em reais.">
+<meta name="theme-color" content="#020d08">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="fundo" aria-hidden="true">
+  <div class="grade"></div>
+  <svg class="circuito c1" viewBox="0 0 240 70"><path d="M0 4H105L135 34H195L228 66"/><path class="pulso" pathLength="100" style="--d:-0.0s" d="M0 4H105L135 34H195L228 66"/><circle class="no" cx="232" cy="68" r="3"/></svg>
+  <svg class="circuito c2" viewBox="0 0 180 120"><path d="M0 110H60L155 6"/><path d="M0 88H42L75 52"/><path class="cruz" d="M110 20v12M104 26h12M120 96v12M114 102h12"/><path class="pulso" pathLength="100" style="--d:-0.0s" d="M0 110H60L155 6"/><path class="pulso" pathLength="100" style="--d:-1.3s" d="M0 88H42L75 52"/><circle class="no" cx="159" cy="4" r="3"/><circle class="no" cx="75" cy="52" r="3"/></svg>
+  <svg class="circuito c3" viewBox="0 0 120 160"><path d="M118 4V60L80 98V150"/><path d="M96 10V44L40 100H4"/><path class="pulso" pathLength="100" style="--d:-0.0s" d="M118 4V60L80 98V150"/><path class="pulso" pathLength="100" style="--d:-1.3s" d="M96 10V44L40 100H4"/><circle class="no" cx="80" cy="154" r="3"/><circle class="no" cx="4" cy="100" r="3"/></svg>
+  <div class="radar">
+    <div class="varredura"></div>
+    <svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="30" class="nucleo"/><circle cx="150" cy="150" r="60"/><circle cx="150" cy="150" r="85" class="arco"/><circle cx="150" cy="150" r="110" class="tracos"/><circle cx="150" cy="150" r="135" class="externo"/><path d="M0 150H300M150 0V300"/><circle cx="150" cy="150" r="30" class="onda"/><circle cx="150" cy="150" r="30" class="onda o2"/></svg>
+    <b style="left:68%;top:30%;--d:-.5s"></b><b style="left:27%;top:62%;--d:-2.2s"></b><b style="left:60%;top:74%;--d:-3.4s"></b>
+  </div>
+  <div class="particulas"><i style="left:43%;--t:11s;--d:-12s;--s:2px"></i><i style="left:11%;--t:17s;--d:-3s;--s:3px"></i><i style="left:76%;--t:9s;--d:-16s;--s:2px"></i><i style="left:6%;--t:10s;--d:-13s;--s:4px"></i><i style="left:10%;--t:12s;--d:-2s;--s:4px"></i><i style="left:9%;--t:18s;--d:-3s;--s:2px"></i><i style="left:82%;--t:19s;--d:-18s;--s:2px"></i><i style="left:75%;--t:18s;--d:-12s;--s:2px"></i><i style="left:30%;--t:9s;--d:-17s;--s:2px"></i><i style="left:39%;--t:15s;--d:-4s;--s:2px"></i><i style="left:75%;--t:13s;--d:-17s;--s:2px"></i><i style="left:15%;--t:18s;--d:-18s;--s:2px"></i><i style="left:49%;--t:10s;--d:-17s;--s:2px"></i><i style="left:74%;--t:9s;--d:-19s;--s:2px"></i><i style="left:65%;--t:19s;--d:-17s;--s:4px"></i><i style="left:42%;--t:16s;--d:-18s;--s:4px"></i><i style="left:48%;--t:13s;--d:-7s;--s:2px"></i><i style="left:91%;--t:12s;--d:-2s;--s:3px"></i><i style="left:69%;--t:16s;--d:-10s;--s:4px"></i><i style="left:38%;--t:18s;--d:-2s;--s:2px"></i><i style="left:67%;--t:15s;--d:-5s;--s:3px"></i><i style="left:21%;--t:16s;--d:-13s;--s:2px"></i></div>
+  <div class="scanner"></div>
+</div>
+<header class="top">
+  <svg class="ico mira"><use href="#i-mira"/></svg>
+  <h1 id="titulo">PAINEL</h1>
+  <svg class="trilho" viewBox="0 0 320 30" preserveAspectRatio="none"><path d="M0 28H200L222 8H305L318 1"/></svg>
+</header>
+<main>
+  <div id="telaPainel">
+  <div class="saudacao"><strong id="ola"></strong><span><svg class="ico"><use href="#i-agenda"/></svg><span id="hoje"></span></span></div>
+  <section class="hud heroi">
+    <i class="hachura canto"></i>
+    <div class="texto"><strong id="pContagem"></strong><em><svg class="ico"><use href="#i-medio"/></svg>Continue avançando</em></div>
+    <div id="pAnel" class="anel"></div>
+  </section>
+  <div id="dinheiro" hidden>
+  <h2 class="secao"><i class="hachura"></i>DINHEIRO NA CONTA</h2>
+  <section class="hud cofre">
+    <strong id="saldo"></strong>
+    <div><span>Entradas do mês <b id="entradasMes"></b></span><span>Saídas do mês <b id="saidasMes"></b></span></div>
+    <small id="leitura"></small>
+    <nav><button id="verMov">Movimentações</button><button id="corrigir">Corrigir saldo</button><button id="conectar">Conectar Gmail</button></nav>
+  </section>
+  </div>
+  <h2 class="secao"><i class="hachura"></i>METAS EM ANDAMENTO</h2>
+  <ul id="andamento" class="lista"></ul>
+  <h2 class="secao"><i class="hachura"></i>RITMO DA SEMANA<span id="ativos" class="hud selo"></span></h2>
+  <div id="semana" class="hud semana"></div>
+  <h2 class="secao sem-linha"><svg class="ico"><use href="#i-longo"/></svg>ÚLTIMA CONQUISTA<button id="verHistorico">Ver histórico ›</button></h2>
+  <div id="conquista" class="hud conquista"></div>
+  </div>
+  <div id="telaPerfil" hidden>
+  <section class="hud cartao">
+    <i class="hachura canto"></i>
+    <button id="avatar" aria-label="Trocar foto">
+      <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" class="fino"/><circle cx="60" cy="60" r="47" class="aro"/><path d="M60 0v16M60 104v16M0 60h16M104 60h16" class="fino"/><circle id="arcoPerfil" cx="60" cy="60" r="52" pathLength="100" transform="rotate(-90 60 60)"/></svg>
+      <img id="foto" alt="Sua foto" hidden><svg id="semFoto" class="ico"><use href="#i-perfil"/></svg>
+    </button>
+    <div class="dados">
+      <div class="nomeLinha"><strong id="nomePerfil"></strong><button id="lapis" aria-label="Editar perfil"><svg class="ico"><use href="#i-editar"/></svg></button></div>
+      <span class="hud selo"><svg class="ico"><use href="#i-montanha"/></svg><span id="nivel"></span></span>
+      <em id="frase"></em>
+    </div>
+  </section>
+  <h2 class="secao"><i class="hachura"></i>SEU PROGRESSO</h2>
+  <div class="hud numeros">
+    <div><svg class="ico"><use href="#i-mira"/></svg><strong id="nMetas"></strong><span>METAS</span></div>
+    <div><svg class="ico"><use href="#i-longo"/></svg><strong id="nFeitas"></strong><span id="rFeitas"></span></div>
+    <div><svg class="ico"><use href="#i-agenda"/></svg><strong id="nDias"></strong><span>DIAS DE RITMO</span></div>
+  </div>
+  <h2 class="secao"><i class="hachura"></i>CONQUISTAS</h2>
+  <div id="medalhas" class="hud medalhas"></div>
+  <p id="dica" class="dica" aria-live="polite">Toque numa conquista para ver como ganhar.</p>
+  <nav class="opcoes"><button class="hud linha" data-painel="editar"><svg class="ico"><use href="#i-perfil"/></svg><span>Editar perfil</span><b>›</b></button><button class="hud linha" data-painel="lembretes"><svg class="ico"><use href="#i-sino"/></svg><span>Lembretes e horários</span><b>›</b></button><button class="hud linha" data-painel="aparencia"><svg class="ico"><use href="#i-paleta"/></svg><span>Aparência do app</span><b>›</b></button><button class="hud linha" data-painel="privacidade"><svg class="ico"><use href="#i-escudo"/></svg><span>Privacidade e segurança</span><b>›</b></button></nav>
+  </div>
+  <div id="telaMetas" hidden>
+  <section class="hud resumo">
+    <div>
+      <small><i class="hachura"></i>PROGRESSO GERAL</small>
+      <strong id="contagem"></strong>
+      <div id="segmentos" class="segmentos"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
+    </div>
+    <div class="anel">
+      <svg viewBox="0 0 120 120"><g class="marcas"><line x1="60" y1="7" x2="60" y2="17" transform="rotate(0 60 60)"/><line x1="60" y1="7" x2="60" y2="17" transform="rotate(12 60 60)"/><line x1="60" y1="7" x2="60" y2="17" transform="rotate(24 60 60)"/><line x1="60" y1="7" x2="60" y2="17" transform="rotate(36 60 60)"/><line x1="60" y1="7" x2="60" y2="17" transform="rotate(48 60 60)"/><line x1="60" y1="7" x2="60" y2="17" transform="rotate(60 60 60)"/><line x1="60" y1="7" x2="60" y2="17" transform="rotate(72 60 60)"/><line x1="60" y1="7" x2="60" y2="17" transform="rotate(84 60 60)"/><line x1="60" y1="7" x2="60" y2="17" transform="rotate(96 60 60)"/><line x1="60" y1="7" x2="60" y2="17" transform="rotate(108 60 60)"/><line x1="60" y1="7" x2="60" y2="17" transform="rotate(120 60 60)"/><line x1="60" y1="7" x2="60" y2="17" transform="rotate(132 60 60)"/><line x1="60" y1="7" x2="60" y2="17" transform="rotate(144 60 60)"/><line x1="60" y1="7" x2="60" y2="17" transform="rotate(156 60 60)"/><line x1="60" y1="7" x2="60" y2="17" transform="rotate(168 60 60)"/><line x1="60" y1="7" x2="60" y2="17" transform="rotate(180 60 60)"/><line x1="60" y1="7" x2="60" y2="17" transform="rotate(192 60 60)"/><line x1="60" y1="7" x2="60" y2="17" transform="rotate(204 60 60)"/><line x1="60" y1="7" x2="60" y2="17" transform="rotate(216 60 60)"/><line x1="60" y1="7" x2="60" y2="17" transform="rotate(228 60 60)"/><line x1="60" y1="7" x2="60" y2="17" transform="rotate(240 60 60)"/><line x1="60" y1="7" x2="60" y2="17" transform="rotate(252 60 60)"/><line x1="60" y1="7" x2="60" y2="17" transform="rotate(264 60 60)"/><line x1="60" y1="7" x2="60" y2="17" transform="rotate(276 60 60)"/><line x1="60" y1="7" x2="60" y2="17" transform="rotate(288 60 60)"/><line x1="60" y1="7" x2="60" y2="17" transform="rotate(300 60 60)"/><line x1="60" y1="7" x2="60" y2="17" transform="rotate(312 60 60)"/><line x1="60" y1="7" x2="60" y2="17" transform="rotate(324 60 60)"/><line x1="60" y1="7" x2="60" y2="17" transform="rotate(336 60 60)"/><line x1="60" y1="7" x2="60" y2="17" transform="rotate(348 60 60)"/></g><circle cx="60" cy="60" r="56" class="fino"/><circle cx="60" cy="60" r="40" class="fino"/><circle id="arco" cx="60" cy="60" r="48" pathLength="100" transform="rotate(-90 60 60)"/></svg>
+      <span id="pct"></span>
+    </div>
+  </section>
+  <nav id="abas" class="abas"></nav>
+  <ul id="lista" class="lista"></ul>
+  <button id="nova" class="hud fab">+ Nova meta</button>
+  </div>
+</main>
+<nav id="menu" class="hud menu">
+  <button data-tela="Painel" aria-current="page"><svg class="ico"><use href="#i-painel"/></svg>Painel</button>
+  <button data-tela="Metas"><svg class="ico"><use href="#i-mira"/></svg>Metas</button>
+  <button data-tela="Perfil"><svg class="ico"><use href="#i-perfil"/></svg>Perfil</button>
+</nav>
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-mira" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="1.6"/><path d="M12 1v6M12 17v6M1 12h6M17 12h6"/></symbol>
+  <symbol id="i-curto" viewBox="0 0 24 24"><path d="M9 15l-3-3c2-6 7-9 15-9 0 8-3 13-9 15zM6 12H3l3-4h4M12 18v3l4-3v-4M5 16l-2 5 5-2"/><circle cx="15" cy="9" r="1.6"/></symbol>
+  <symbol id="i-medio" viewBox="0 0 24 24"><path d="M4 21v-5M10 21v-8M16 21v-6M21 21v-9M3 11l6-5 4 3 7-6M15 3h5v5"/></symbol>
+  <symbol id="i-longo" viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 01-10 0zM7 5H3c0 4 2 5 4 5M17 5h4c0 4-2 5-4 5M12 14v4M8 21h8M9 18h6"/></symbol>
+  <symbol id="i-editar" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></symbol>
+  <symbol id="i-lixo" viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7"/></symbol>
+  <symbol id="i-painel" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+  <symbol id="i-agenda" viewBox="0 0 24 24"><path d="M3 5h18v16H3zM3 10h18M8 2v5M16 2v5M8 15l3 3 5-5"/></symbol>
+  <symbol id="i-moedas" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 10c0 4 16 4 16 0M4 15c0 4 16 4 16 0"/></symbol>
+  <symbol id="i-pulso" viewBox="0 0 24 24"><path d="M2 13h5l3-8 4 15 3-7h5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+  <symbol id="i-trofeu" viewBox="0 0 64 48"><path fill="currentColor" stroke="none" d="M20 4h24v12c0 8-5 13-9 14v5h6v7H23v-7h6v-5c-4-1-9-6-9-14z"/><path d="M20 8h-6c0 7 3 9 7 10M44 8h6c0 7-3 9-7 10M12 18C5 28 8 40 20 45M52 18c7 10 4 22-8 27"/><path d="M8 24l6 3M8 33l7 0M13 40l6-3M56 24l-6 3M56 33h-7M51 40l-6-3"/><path stroke="#02150b" stroke-width="3" d="M26 16l5 5 8-9"/></symbol>
+  <symbol id="i-sino" viewBox="0 0 24 24"><path d="M6 17v-7a6 6 0 0112 0v7l2 1H4zM10 21h4"/></symbol>
+  <symbol id="i-paleta" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c3 0 1-4 3-5s6 1 6-4c0-5-4-9-9-9z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 2l8 3v7c0 5-4 8-8 10-4-2-8-5-8-10V5zM9 11h6v5H9zM10 11V9a2 2 0 014 0v2"/></symbol>
+  <symbol id="i-montanha" viewBox="0 0 24 24"><path d="M2 19l7-12 4 7 2-3 7 8z"/></symbol>
+  <symbol id="i-passo" viewBox="0 0 24 24"><path d="M5 16l1-7 4 2 3-3 3 5 5 2v3H5zM1 11h2M1 15h2"/></symbol>
+  <symbol id="i-louros" viewBox="0 0 64 56"><g fill="currentColor" stroke="none"><ellipse cx="7" cy="18" rx="2.2" ry="4.5" transform="rotate(10 7 18)"/><ellipse cx="57" cy="18" rx="2.2" ry="4.5" transform="rotate(-10 57 18)"/><ellipse cx="6" cy="27" rx="2.2" ry="4.5" transform="rotate(-20 6 27)"/><ellipse cx="58" cy="27" rx="2.2" ry="4.5" transform="rotate(20 58 27)"/><ellipse cx="9" cy="36" rx="2.2" ry="4.5" transform="rotate(-40 9 36)"/><ellipse cx="55" cy="36" rx="2.2" ry="4.5" transform="rotate(40 55 36)"/><ellipse cx="15" cy="43" rx="2.2" ry="4.5" transform="rotate(-65 15 43)"/><ellipse cx="49" cy="43" rx="2.2" ry="4.5" transform="rotate(65 49 43)"/></g><path d="M32 3l18 9v22L32 52 14 34V12z"/></symbol>
+  <symbol id="i-perfil" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-10 16-10 16 0z"/></symbol>
+</svg>
+
+<dialog id="editor">
+  <form id="form">
+    <h2 id="tituloForm"></h2>
+    <label>Meta<textarea id="texto" rows="2" required maxlength="200"></textarea></label>
+    <label>Prazo<select id="prazo"></select></label>
+    <label>Atualização<select id="fonte"><option value="">Manual</option><option value="saldo">Automática: dinheiro na conta</option><option value="faturamento">Automática: faturamento (entradas)</option><option value="lucro">Automática: lucro (entradas − saídas)</option></select></label>
+    <label id="campoDesde" hidden>Contar a partir de<input id="desde" type="date"></label>
+    <label>Medir em (vazio = R$)<input id="unidade" maxlength="20" placeholder="treinos, livros, kg..."></label>
+    <label>Alvo (opcional)<input id="alvo" inputmode="decimal" placeholder="20.000,00"></label>
+    <label>Quanto já tenho<input id="atual" inputmode="decimal" placeholder="0,00"></label>
+    <p id="erro" class="erro"></p>
+    <div class="acoes"><button type="button" id="cancelar">Cancelar</button><button class="primario">Salvar</button></div>
+  </form>
+</dialog>
+<dialog id="historico">
+  <h2>Conquistas</h2>
+  <ul id="listaHistorico"></ul>
+  <div class="acoes"><button id="fecharHistorico">Fechar</button></div>
+</dialog>
+<dialog id="dEditar">
+  <form id="formPerfil">
+    <h2>Editar perfil</h2>
+    <label>Nome<input id="campoNome" maxlength="24" required></label>
+    <label>Frase<input id="campoFrase" maxlength="60"></label>
+    <label>Foto<input id="campoFoto" type="file" accept="image/*"></label>
+    <p id="erroFoto" class="erro"></p>
+    <div class="acoes"><button type="button" data-fechar>Cancelar</button><button class="primario">Salvar</button></div>
+  </form>
+</dialog>
+<dialog id="dLembretes">
+  <h2>Lembretes e horários</h2>
+  <p>Ainda não disponível. Para o celular te avisar, o app precisa estar instalado e ter um servidor de notificações. Entra junto com o banco de dados.</p>
+  <div class="acoes"><button data-fechar>Fechar</button></div>
+</dialog>
+<dialog id="dAparencia">
+  <h2>Aparência do app</h2>
+  <p class="titulo-grupo">Tamanho dos ícones</p>
+  <div id="tamanhos" class="tamanhos"></div>
+  <label class="chave">Trocar sozinho nas datas<input id="automatico" type="checkbox"></label>
+  <p class="titulo-grupo">Datas especiais</p>
+  <div id="temasDatas" class="temas"></div>
+  <p class="titulo-grupo">Cores</p>
+  <div id="temasCores" class="temas"></div>
+  <label class="chave">Animações de fundo<input id="animar" type="checkbox"></label>
+  <div class="acoes"><button data-fechar>Fechar</button></div>
+</dialog>
+<dialog id="dPrivacidade">
+  <h2>Privacidade e segurança</h2>
+  <p>Seus dados ficam na sua conta, protegidos por senha, com uma cópia neste aparelho.</p>
+  <div class="acoes"><button id="sair">Sair da conta</button></div>
+  <label>Backup das metas<textarea id="backup" rows="4" placeholder="Para restaurar, cole o backup aqui"></textarea></label>
+  <div class="acoes"><button id="copiar">Gerar e copiar</button><button id="restaurar">Restaurar</button></div>
+  <p id="aviso" class="erro" aria-live="polite"></p>
+  <div class="acoes"><button id="apagarTudo" class="perigo">Apagar tudo</button><button data-fechar>Fechar</button></div>
+</dialog>
+<dialog id="dEntrar">
+  <form id="formEntrar">
+    <h2>Minhas Metas</h2>
+    <label>E-mail<input id="email" type="email" autocomplete="username" required></label>
+    <label>Senha<input id="senha" type="password" autocomplete="current-password" minlength="8" required></label>
+    <p id="avisoEntrar" class="erro" aria-live="polite"></p>
+    <div class="acoes"><button type="button" id="criar">Criar minha conta</button><button class="primario">Entrar</button></div>
+  </form>
+</dialog>
+<dialog id="dMov">
+  <h2>Movimentações</h2>
+  <p>Ignore transferências entre contas suas, para não contarem como ganho ou gasto.</p>
+  <ul id="listaMov"></ul>
+  <p id="avisoMov" class="erro"></p>
+  <div class="acoes"><button data-fechar>Fechar</button></div>
+</dialog>
+<dialog id="dSaldo">
+  <form id="formSaldo">
+    <h2>Corrigir saldo</h2>
+    <label>Quanto há na conta agora (R$)<input id="novoSaldo" inputmode="decimal" required></label>
+    <p id="avisoSaldo" class="erro"></p>
+    <div class="acoes"><button type="button" data-fechar>Cancelar</button><button class="primario">Salvar</button></div>
+  </form>
+</dialog>
+<dialog id="dGmail">
+  <h2>Conectar Gmail</h2>
+  <p>1. No computador ou no navegador, abra <b>script.google.com</b> com a conta que recebe os e-mails e crie um <b>Novo projeto</b>.<br>2. Toque em Gerar código, apague o que estiver lá e cole.<br>3. Salve, escolha a função <b>configurar</b>, toque em Executar e autorize.</p>
+  <label>Código (contém sua chave secreta, não compartilhe)<textarea id="codigo" rows="6" readonly></textarea></label>
+  <p id="avisoGmail" class="erro" aria-live="polite"></p>
+  <div class="acoes"><button data-fechar>Fechar</button><button id="gerar" class="primario">Gerar código</button></div>
+</dialog>
+<dialog id="confirma">
+  <p>Excluir esta meta?</p>
+  <div class="acoes"><button id="nao">Cancelar</button><button id="sim" class="perigo">Excluir</button></div>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
